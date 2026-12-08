@@ -1,0 +1,1268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>Drubango | Admin Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .admin-layout {
+      display: flex;
+      min-height: 75vh;
+      position: relative;
+    }
+
+    .admin-sidebar {
+      width: 250px;
+      flex-shrink: 0;
+      background: #000;
+      border-right: 1px solid #222;
+      padding: 18px 14px;
+    }
+
+    .side-logo {
+      text-align: center;
+      padding: 10px 0 20px;
+      border-bottom: 1px solid #222;
+      margin-bottom: 16px;
+    }
+
+    .side-logo b {
+      display: block;
+      font-family: serif;
+      font-size: 29px;
+    }
+
+    .side-logo span {
+      color: #999;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px;
+      margin: 5px 0;
+      background: none;
+      border: none;
+      border-radius: 9px;
+      color: #ccc;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .side-link:hover,
+    .side-link.active {
+      background: #0a6cff;
+      color: #fff;
+    }
+
+    .side-link .badge {
+      margin-left: auto;
+      background: #e11d48;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    .side-bottom {
+      margin-top: 25px;
+      padding: 18px;
+      text-align: center;
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 12px;
+    }
+
+    .side-bottom p {
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .admin-main {
+      flex: 1;
+      min-width: 0;
+      padding: 0 22px 35px;
+    }
+
+    .dash-topbar {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .dash-topbar h2 {
+      font-size: 17px;
+    }
+
+    .dash-topbar .right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .online {
+      color: #22c55e;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .online i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: #222;
+      color: white;
+      border: 1px solid #444;
+      padding: 9px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .dash-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 22px;
+    }
+
+    .dash-stat {
+      background: #141414;
+      border: 1px solid #292929;
+      border-radius: 13px;
+      padding: 18px;
+    }
+
+    .dash-stat small {
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .dash-stat strong {
+      display: block;
+      color: #fff;
+      font-size: 25px;
+      margin-top: 8px;
+    }
+
+    .dash-stat .stat-icon {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .dash-grid2 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-top: 17px;
+    }
+
+    .dash-grid3 {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      margin-top: 17px;
+    }
+
+    .dash-card,
+    .admin-panel {
+      background: #141414;
+      border: 1px solid #292929;
+      border-radius: 13px;
+      padding: 19px;
+      min-width: 0;
+    }
+
+    .dash-card h3,
+    .admin-panel h2 {
+      color: white;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .dash-card p,
+    .admin-panel p {
+      color: #aaa;
+    }
+
+    .card-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      color: #facc15;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: white;
+      font-size: 13px;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      text-align: left;
+      padding: 11px 6px;
+      border-bottom: 1px solid #292929;
+    }
+
+    .mini-table th {
+      color: #aaa;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #333;
+      color: white;
+    }
+
+    .status-pill.paid,
+    .status-pill.active {
+      background: #166534;
+    }
+
+    .status-pill.pending {
+      background: #92400e;
+    }
+
+    .status-pill.inactive {
+      background: #7f1d1d;
+    }
+
+    .top-products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .top-prod {
+      background: white;
+      color: black;
+      border-radius: 10px;
+      padding: 9px;
+      min-width: 0;
+    }
+
+    .top-prod img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 7px;
+      background: #eee;
+    }
+
+    .top-prod b {
+      display: block;
+      font-size: 12px;
+      margin-top: 8px;
+      color: black;
+    }
+
+    .top-prod small {
+      color: #555;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .quick-actions button {
+      padding: 16px 8px;
+      background: #222;
+      border: 1px solid #333;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .quick-actions button:hover {
+      background: #0a6cff;
+    }
+
+    .admin-view {
+      margin-top: 22px;
+    }
+
+    .admin-view.hidden {
+      display: none !important;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+
+    .admin-panel label {
+      display: block;
+      margin: 13px 0;
+      color: #ddd;
+      font-size: 13px;
+    }
+
+    .admin-panel input,
+    .admin-panel textarea,
+    .admin-panel select {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      background: #090909;
+      border: 1px solid #383838;
+      border-radius: 7px;
+      color: white;
+      outline: none;
+    }
+
+    .admin-panel input:focus,
+    .admin-panel textarea:focus {
+      border-color: #facc15;
+    }
+
+    .two-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .cloud-status {
+      color: #facc15;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    #imagePreview {
+      display: none;
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      background: #222;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    #saveReminder {
+      display: none;
+      background: #fff4d6;
+      color: #795500;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .admin-btn {
+      padding: 11px 17px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .admin-btn.primary {
+      background: #facc15;
+      color: #000;
+    }
+
+    .admin-btn.secondary {
+      background: #333;
+      color: white;
+    }
+
+    .admin-btn.danger {
+      background: #991b1b;
+      color: white;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 7px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .inventory-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 0;
+      border-bottom: 1px solid #292929;
+    }
+
+    .inventory-item img {
+      width: 65px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 7px;
+      background: #eee;
+    }
+
+    .inventory-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .inventory-info h3 {
+      color: white;
+      font-size: 14px;
+    }
+
+    .inventory-info p,
+    .inventory-info small {
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .inventory-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .inventory-actions button {
+      padding: 7px 9px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 11px;
+      background: #292929;
+      color: white;
+    }
+
+    .inventory-actions button:hover {
+      background: #0a6cff;
+    }
+
+    .category-chip {
+      display: inline-block;
+      background: #222;
+      border: 1px solid #444;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 20px;
+      margin: 5px;
+    }
+
+    .report-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid #292929;
+      color: white;
+    }
+
+    .chart-bars {
+      height: 190px;
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      padding-top: 15px;
+    }
+
+    .chart-bar {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chart-bar .bar {
+      width: 100%;
+      max-width: 45px;
+      min-height: 3px;
+      background: #facc15;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .chart-bar small {
+      color: #aaa;
+      font-size: 10px;
+    }
+
+    .chart-bar strong {
+      font-size: 10px;
+      color: white;
+    }
+
+    .empty-state {
+      color: #999;
+      padding: 20px 0;
+      font-size: 13px;
+    }
+
+    .mobile-overlay {
+      display: none;
+    }
+
+    @media(max-width: 1050px) {
+      .dash-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .top-products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 900px) {
+      .admin-sidebar {
+        position: fixed;
+        z-index: 1001;
+        top: 0;
+        bottom: 0;
+        left: -270px;
+        width: 260px;
+        display: block;
+        overflow-y: auto;
+        transition: left .3s ease;
+      }
+
+      .admin-sidebar.open {
+        left: 0;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .mobile-overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.7);
+        z-index: 1000;
+      }
+
+      .dash-grid2,
+      .dash-grid3,
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .admin-main {
+        padding: 0 12px 25px;
+      }
+
+      .dash-stats {
+        gap: 9px;
+      }
+
+      .dash-stat {
+        padding: 13px;
+      }
+
+      .dash-stat strong {
+        font-size: 20px;
+      }
+
+      .two-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .inventory-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .inventory-actions {
+        width: 100%;
+      }
+
+      .dash-topbar h2 {
+        font-size: 13px;
+      }
+
+      .dash-topbar .right > span:last-child {
+        display: none;
+      }
+
+      .admin-view {
+        margin-top: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body class="admin-body">
+
+  <header class="admin-top">
+    <a class="brand" href="index.html">
+      <img src="assets/monogram.png"
+           class="brand-logo"
+           alt="Drubango Logo">
+
+      <img src="assets/wordmark.png"
+           class="brand-name-img"
+           alt="Drubango Built Again">
+    </a>
+
+    <a class="admin-back" href="index.html">View store</a>
+  </header>
+
+  <main class="admin-wrap">
+
+    <!-- LOGIN -->
+    <section class="login-panel" id="loginPanel">
+
+      <p class="eyebrow">DRUBANGO CONTROL ROOM</p>
+
+      <h1>WELCOME <em>BACK.</em></h1>
+
+      <p class="muted">
+        Sign in with your administrator account.
+      </p>
+
+      <form id="loginForm">
+
+        <label>
+          Email address
+          <input id="email"
+                 type="email"
+                 required
+                 placeholder="admin@example.com">
+        </label>
+
+        <label>
+          Password
+          <input id="password"
+                 type="password"
+                 required
+                 placeholder="Your password">
+        </label>
+
+        <button class="btn yellow-btn full" type="submit">
+          Sign in
+        </button>
+
+        <p class="message" id="loginMessage"></p>
+
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="dashboard hidden">
+
+      <div class="dash-head">
+        <div>
+          <p class="eyebrow">CONTROL ROOM</p>
+          <h1>MANAGE THE <em>DROP.</em></h1>
+          <p class="muted" id="signedInAs"></p>
+        </div>
+
+        <button class="btn outline-btn" id="logoutBtn">
+          Sign out
+        </button>
+      </div>
+
+      <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+          <div class="side-logo">
+            <b>Drubango</b>
+            <span>ADMIN PANEL</span><br>
+            <span>BUILT AGAIN</span>
+          </div>
+
+          <button class="side-link active" data-nav="dashboardView">
+            Dashboard
+          </button>
+
+          <button class="side-link" data-nav="productsView">
+            Products
+          </button>
+
+          <button class="side-link" data-nav="categoriesView">
+            Categories
+          </button>
+
+          <button class="side-link" data-nav="ordersView">
+            Orders
+            <span class="badge" id="orderBadge">0</span>
+          </button>
+
+          <button class="side-link" data-nav="customersView">
+            Customers
+          </button>
+
+          <button class="side-link" data-nav="paymentsView">
+            Payments
+          </button>
+
+          <button class="side-link" data-nav="reportsView">
+            Reports
+          </button>
+
+          <button class="side-link" data-nav="marketingView">
+            Marketing
+          </button>
+
+          <button class="side-link" data-nav="settingsView">
+            Settings
+          </button>
+
+          <button class="side-link" data-nav="usersView">
+            Users
+          </button>
+
+          <div class="side-bottom">
+            <b>Drubango</b>
+            <p>Wear the Brand<br>Live the Lifestyle</p>
+          </div>
+
+        </aside>
+
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main">
+
+          <div class="dash-topbar">
+
+            <button class="mobile-menu-btn" id="menuToggle">
+              ☰
+            </button>
+
+            <h2>Drubango E-Commerce Admin</h2>
+
+            <div class="right">
+              <span class="online">
+                <i></i>Online
+              </span>
+              <span>Admin</span>
+            </div>
+
+          </div>
+
+          <!-- DASHBOARD VIEW -->
+          <section id="dashboardView" class="admin-view">
+
+            <div>
+              <h2 style="font-size:30px">Dashboard</h2>
+              <p class="muted">
+                Welcome back, Admin! Here is what is happening with your store.
+              </p>
+            </div>
+
+            <div class="dash-stats">
+
+              <div class="dash-stat">
+                <div class="stat-icon">📦</div>
+                <small>TOTAL ORDERS</small>
+                <strong id="orderCount">0</strong>
+              </div>
+
+              <div class="dash-stat">
+                <div class="stat-icon">👥</div>
+                <small>TOTAL CUSTOMERS</small>
+                <strong id="customerCount">0</strong>
+              </div>
+
+              <div class="dash-stat">
+                <div class="stat-icon">💰</div>
+                <small>TOTAL REVENUE</small>
+                <strong id="revenueCount">R0</strong>
+              </div>
+
+              <div class="dash-stat">
+                <div class="stat-icon">👕</div>
+                <small>PRODUCT LISTINGS</small>
+                <strong id="productCount">0</strong>
+              </div>
+
+            </div>
+
+            <div class="dash-grid2">
+
+              <div class="dash-card">
+                <h3>Sales Overview</h3>
+                <p>Monthly order totals.</p>
+                <div class="chart-bars" id="salesChart"></div>
+              </div>
+
+              <div class="dash-card">
+
+                <div class="card-heading">
+                  <h3>Recent Orders</h3>
+
+                  <button class="text-link"
+                          data-go-view="ordersView">
+                    View All
+                  </button>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="mini-table">
+                    <thead>
+                      <tr>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recentOrders"></tbody>
+                  </table>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="dash-grid3">
+
+              <div class="dash-card">
+
+                <div class="card-heading">
+                  <h3>Top Selling Products</h3>
+
+                  <button class="text-link"
+                          data-go-view="productsView">
+                    View All
+                  </button>
+                </div>
+
+                <div class="top-products" id="topProducts"></div>
+
+              </div>
+
+              <div class="dash-card">
+
+                <h3>Quick Actions</h3>
+
+                <div class="quick-actions">
+
+                  <button data-go-view="productsView">
+                    <span>👕</span>
+                    Add Product
+                  </button>
+
+                  <button data-go-view="ordersView">
+                    <span>📦</span>
+                    Manage Orders
+                  </button>
+
+                  <button data-go-view="customersView">
+                    <span>👥</span>
+                    View Customers
+                  </button>
+
+                  <button data-go-view="reportsView">
+                    <span>📊</span>
+                    View Reports
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- PRODUCTS VIEW -->
+          <section id="productsView" class="admin-view hidden">
+
+            <h2>Products</h2>
+            <p class="muted">Manage your Drubango product collection.</p>
+
+            <div class="product-grid" style="margin-top:18px">
+
+              <section class="admin-panel">
+
+                <h2 id="formTitle">ADD A PRODUCT</h2>
+
+                <p>Create a new product listing.</p>
+
+                <form id="productForm">
+
+                  <input type="hidden" id="productId">
+
+                  <label>
+                    Product name
+                    <input id="productName"
+                           required
+                           maxlength="90"
+                           placeholder="Built Again Tee">
+                  </label>
+
+                  <div class="two-fields">
+
+                    <label>
+                      Price (ZAR)
+                      <input id="productPrice"
+                             type="number"
+                             min="0.01"
+                             step=".01"
+                             required
+                             placeholder="400">
+                    </label>
+
+                    <label>
+                      Category
+                      <input id="productCategory"
+                             required
+                             placeholder="T-shirts">
+                    </label>
+
+                  </div>
+
+                  <label>
+                    Sizes available
+                    <input id="productSizes"
+                           required
+                           placeholder="S, M, L, XL">
+                  </label>
+
+                  <label>
+                    Description
+                    <textarea id="productDescription"
+                              rows="3"
+                              placeholder="Product description"></textarea>
+                  </label>
+
+                  <label>
+                    Product image
+                    <input id="productImage"
+                           type="file"
+                           accept="image/png,image/jpeg,image/webp">
+                  </label>
+
+                  <div class="cloud-status" id="cloudStatus">
+                    Pick an image. It will upload when you save.
+                  </div>
+
+                  <input type="hidden" id="cloudinaryUrl">
+
+                  <img id="imagePreview" alt="Product preview">
+
+                  <div id="saveReminder"></div>
+
+                  <div class="admin-actions">
+
+                    <button class="admin-btn primary"
+                            id="saveBtn"
+                            type="submit">
+                      Save Product
+                    </button>
+
+                    <button class="admin-btn secondary hidden"
+                            id="cancelBtn"
+                            type="button">
+                      Cancel
+                    </button>
+
+                  </div>
+
+                  <p class="message" id="productMessage"></p>
+
+                </form>
+
+              </section>
+
+              <section class="admin-panel">
+
+                <h2>THE CURRENT DROP</h2>
+
+                <p>Edit, activate or remove products.</p>
+
+                <div id="inventoryList">
+                  Loading products...
+                </div>
+
+              </section>
+
+            </div>
+
+          </section>
+
+          <!-- CATEGORIES VIEW -->
+          <section id="categoriesView" class="admin-view hidden">
+
+            <div class="admin-panel">
+              <h2>Categories</h2>
+              <p>Categories are automatically generated from your products.</p>
+
+              <div id="catList" style="margin-top:15px"></div>
+            </div>
+
+          </section>
+
+          <!-- ORDERS VIEW -->
+          <section id="ordersView" class="admin-view hidden">
+
+            <div class="admin-panel">
+
+              <h2>Orders</h2>
+
+              <p>Orders recorded in your Supabase database.</p>
+
+              <div class="table-wrap" style="margin-top:15px">
+
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Product</th>
+                      <th>Size</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="ordersList"></tbody>
+                </table>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- CUSTOMERS VIEW -->
+          <section id="customersView" class="admin-view hidden">
+
+            <div class="admin-panel">
+
+              <h2>Customers</h2>
+              <p>Customers are identified from your recorded orders.</p>
+
+              <div class="table-wrap" style="margin-top:15px">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Orders</th>
+                      <th>Total Spent</th>
+                      <th>Last Order</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="customersList"></tbody>
+                </table>
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- PAYMENTS VIEW -->
+          <section id="paymentsView" class="admin-view hidden">
+
+            <div class="admin-panel">
+
+              <h2>Payment Information</h2>
+
+              <p>
+                <strong>Payment method: Capitec Bank</strong>
+              </p>
+
+              <div class="report-row">
+                <span>Bank</span>
+                <strong>Capitec Bank</strong>
+              </div>
+
+              <div class="report-row">
+                <span>Account name</span>
+                <strong>DRUBANGO</strong>
+              </div>
+
+              <div class="report-row">
+                <span>Account number</span>
+                <strong>2625165630</strong>
+              </div>
+
+              <div class="report-row">
+                <span>Reference</span>
+                <strong>Name + Tee</strong>
+              </div>
+
+              <p style="margin-top:15px">
+                Payment verification must be performed manually unless you
+                integrate a payment provider.
+              </p>
+
+            </div>
+
+          </section>
+
+          <!-- REPORTS VIEW -->
+          <section id="reportsView" class="admin-view hidden">
+
+            <div class="admin-panel">
+
+              <h2>Store Reports</h2>
+              <p>Statistics calculated from recorded orders.</p>
+
+              <div id="reportsList" style="margin-top:15px"></div>
+
+            </div>
+
+          </section>
+
+          <!-- MARKETING VIEW -->
+          <section id="marketingView" class="admin-view hidden">
+
+            <div class="admin-panel">
+
+              <h2>Marketing</h2>
+
+              <p>
+                Promote your latest Drubango collection on social media.
+              </p>
+
+              <div class="quick-actions" style="margin-top:18px">
+
+                <button id="shareWhatsApp">
+                  WhatsApp
+                </button>
+
+                <button id="shareInstagram">
+                  Instagram
+                </button>
+
+                <button id="shareTikTok">
+                  TikTok
+                </button>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- SETTINGS VIEW -->
+          <section id="settingsView" class="admin-view hidden">
+
+            <div class="admin-panel">
+
+              <h2>Store Settings</h2>
+
+              <div class="report-row">
+                <span>Store</span>
+                <strong>Drubango Built Again</strong>
+              </div>
+
+              <div class="report-row">
+                <span>Currency</span>
+                <strong>ZAR (R)</strong>
+              </div>
+
+              <div class="report-row">
+                <span>Orders</span>
+                <strong>WhatsApp</strong>
+              </div>
+
+              <div class="report-row">
+                <span>Payment</span>
+                <strong>Capitec Bank</strong>
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- USERS VIEW -->
+          <section id="usersView" class="admin-view hidden">
+
+            <div class="admin-panel">
+
+              <h2>Administrator</h2>
+
+              <p>
+                Signed in as:
+                <strong id="adminEmail"></strong>
+              </p>
+
+              <p style="margin-top:12px">
+                Administrator authentication is managed through Supabase.
+              </p>
+
+            </div>
+
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Load Supabase before admin.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>
